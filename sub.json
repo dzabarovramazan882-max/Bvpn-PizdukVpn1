@@ -1,0 +1,177 @@
+#profile-title: PizdukVPN-Bvpn
+#subscription-userinfo: upload=0; download=0; total=1073741824000; expire=1893456000
+#announce: base64: 
+{
+  "dns": {
+    "servers": [
+      "https+local://dns.malw.link/dns-query",
+      "https+local://free.pereval.top/dns-query"
+    ],
+    "queryStrategy": "UseIP"
+  },
+  "inbounds": [
+    {
+      "listen": "127.0.0.1",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": { "auth": "noauth", "udp": true },
+      "sniffing": { "destOverride": ["http", "tls", "quic"], "enabled": true, "routeOnly": true },
+      "tag": "socks-in"
+    },
+    {
+      "listen": "127.0.0.1",
+      "port": 10809,
+      "protocol": "http",
+      "settings": {},
+      "sniffing": { "destOverride": ["http", "tls", "quic"], "enabled": true, "routeOnly": true },
+      "tag": "http-in"
+    }
+  ],
+  "log": { "loglevel": "warning" },
+  "outbounds": [
+    {
+      "protocol": "wireguard",
+      "settings": {
+        "address": ["172.16.0.2/32", "2606:4700:110:8b94:fe40:7ba9:842c:fb42/128"],
+        "mtu": 1280,
+        "domainStrategy": "ForceIP",
+        "peers": [{
+          "allowedIPs": ["0.0.0.0/0", "::/0"],
+          "endpoint": "188.114.96.1:2408",
+          "publicKey": "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo="
+        }],
+        "secretKey": "uFckGxcQMKzwWwOxChYwpD+VP/gqQnSkpKOjyfC/T3Q="
+      },
+      "streamSettings": { "sockopt": { "dialerProxy": "noise-out" } },
+      "tag": "warp-us"
+    },
+    {
+      "protocol": "wireguard",
+      "settings": {
+        "address": ["172.16.0.2/32", "2606:4700:110:8be0:43e1:134e:1ff4:902d/128"],
+        "mtu": 1280,
+        "domainStrategy": "ForceIP",
+        "peers": [{
+          "allowedIPs": ["0.0.0.0/0", "::/0"],
+          "endpoint": "engage.cloudflareclient.com:2408",
+          "publicKey": "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo="
+        }],
+        "secretKey": "GOMjI6Ei05qu9xABktbFvpymV4lbcvKXPrmyOOMhvWE="
+      },
+      "streamSettings": { "sockopt": { "dialerProxy": "noise-out" } },
+      "tag": "warp-tg"
+    },
+    {
+      "protocol": "wireguard",
+      "settings": {
+        "address": ["172.16.0.2/32", "2606:4700:110:8dc5:cc45:58a6:22ba:1dac/128"],
+        "mtu": 1280,
+        "domainStrategy": "ForceIP",
+        "peers": [{
+          "allowedIPs": ["0.0.0.0/0", "::/0"],
+          "endpoint": "162.159.192.2:4500",
+          "publicKey": "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo="
+        }],
+        "secretKey": "+P5qVHdUdVCgW5SkSSPDjS0vm44vDfy7MG85r8E2PUI="
+      },
+      "streamSettings": { "sockopt": { "dialerProxy": "noise-out" } },
+      "tag": "warp-ee"
+    },
+    {
+      "protocol": "wireguard",
+      "settings": {
+        "address": ["172.16.0.2/32", "2606:4700:110:8e6f:457c:87df:90ac:a0e2/128"],
+        "mtu": 1280,
+        "domainStrategy": "ForceIP",
+        "peers": [{
+          "allowedIPs": ["0.0.0.0/0", "::/0"],
+          "endpoint": "162.159.192.2:500",
+          "publicKey": "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo="
+        }],
+        "secretKey": "CMIX/p17HuLZeAq01ajXgozvo6d9a/81r60kUtjxF2M="
+      },
+      "streamSettings": { "sockopt": { "dialerProxy": "noise-out" } },
+      "tag": "warp-auto"
+    },
+    {
+      "tag": "hy-kz",
+      "protocol": "hysteria",
+      "settings": { "address": "89.125.101.5", "port": 33443, "version": 2 },
+      "streamSettings": {
+        "finalmask": {
+          "quicParams": { "congestion": "bbr", "debug": false },
+          "udp": [{
+            "type": "salamander",
+            "settings": { "password": "5ufHeSMNZOCvfEJb-vdcRcf1rwKFISUjOEHUMdlraoo" }
+          }]
+        },
+        "hysteriaSettings": { "auth": "a2754f7e-ecae-00af-8ffb-9373357bec25", "version": 2 },
+        "network": "hysteria",
+        "security": "tls",
+        "tlsSettings": { "serverName": "hy.quattro-tech.ru", "fingerprint": "edge" }
+      }
+    },
+    {
+      "protocol": "freedom",
+      "settings": {
+        "domainStrategy": "AsIs",
+        "noises": [
+          {
+            "delay": "1-2",
+            "packet": "c10000000114367096bb0fb3f58f3a3fb8aaacd61d63a1c8a40e14f7374b8a62dccba6431716c3abf6f5afbcfb39bd008000047c32e268567c652e6f4db58bff759bc8c5aaca183b87cb4d22938fe7d8dca22a679a79e4d9ee62e4bbb3a380dd78d4e8e48f26b38a1d42d76b371a5a9a0444827a69d1ab5872a85749f65a4104e931740b4dc1e2dd77733fc7fac4f93011cd622f2bb47e85f71992e2d585f8dc765a7a12ddeb879746a267393ad023d267c4bd79f258703e27345155268bd3cc0506ebd72e2e3c6b5b0f005299cd94b67ddabe30389c4f9b5c2d512dcc298c14f14e9b7f931e1dc397926c31fbb7cebfc668349c218672501031ecce151d4cb03c4c660b6c6fe7754e75446cd7de09a8c81030c5f6fb377203f551864f3d83e27de7b86499736cbbb549b2f37f436db1cae0a4ea39930f0534aacdd1e3534bc87877e2afabe959ced261f228d6362e6fd277c88c312d966c8b9f67e4a92e757773db0b0862fb8108d1d8fa262a40a1b4171961f0704c8ba314da2482ac8ed9bd28d4b50f7432d89fd800c25a50c5e2f5c0710544fef5273401116aa0572366d8e49ad758fcb29e6a92912e644dbe227c247cb3417eabfab2db16796b2fba420de3b1dc94e8361f1f324a331ddaf1e626553138860757fd0bf687566108b77b70fb9f8f8962eca599c4a70ed373666961a8cb506b96756d9e28b94122b20f16b54f118c0e603ce0b831efea614ad836df6cf9affbdd09596412547496967da758cec9080295d853b0861670b71d9abde0d562b1a6de82782a5b0c14d297f27283a895abc889a5f6703f0e6eb95f67b2da45f150d0d8ab805612d570c2d5cb6997ac3a7756226c2f5c8982ffbd480c5004b0660a3c9468945efde90864019a2b519458724b55d766e16b0da25c0557c01f3c11ddeb024b62e303640e17fdd57dedb3aeb4a2c1b7c93059f9c1d7118d77caac1cd0f6556e46cbc991c1bb16970273dea833d01e5090d061a0c6d25af2415cd2878af97f6d0e7f1f936247b394ecb9bd484da6be936dee9b0b92dc90101a1b4295e97a9772f2263eb09431995aa173df4ca2abd687d87706f0f93eaa5e13cbe3b574fa3cfe94502ace25265778da6960d561381769c24e0cbd7aac73c16f95ae74ff7ec38124f7c722b9cb151d4b6841343f29be8f35145e1b27021056820fed77003df8554b4155716c8cf6049ef5e318481460a8ce3be7c7bfac695255be84dc491c19e9dedc449dd3471728cd2a3ee51324ccb3eef121e3e08f8e18f0006ea8957371d9f2f739f0b89e4db11e5c6430ada61572e589519fbad4498b460ce6e4407fc2d8f2dd4293a50a0cb8fcaaf35cd9a8cc097e3603fbfa08d9036f52b3e7fcce11b83ad28a4ac12dba0395a0cc871cefd1a2856fffb3f28d82ce35cf80579974778bab13d9b3578d8c75a2d196087a2cd439aff2bb33f2db24ac175fff4ed91d36a4cdbfaf3f83074f03894ea40f17034629890da3efdbb41141b38368ab532209b69f057ddc559c19bc8ae62bf3fd564c9a35d9a83d14a95834a92bae6d9a29ae5e8ece07910d16433e4c6230c9bd7d68b47de0de9843988af6dc88b5301820443bd4d0537778bf6b4c1dd067fcf14b81015f2a67c7f2a28f9cb7e0684d3cb4b1c24d9b343122a086611b489532f1c3a26779da1706c6759d96d8ab",
+            "type": "hex"
+          },
+          { "delay": "1-3", "packet": "23-911", "type": "rand" },
+          { "delay": "1-3", "packet": "23-911", "type": "rand" },
+          { "delay": "1-3", "packet": "23-911", "type": "rand" },
+          { "delay": "1-3", "packet": "23-911", "type": "rand" },
+          { "delay": "1-3", "packet": "23-911", "type": "rand" },
+          { "delay": "1-3", "packet": "23-911", "type": "rand" },
+          { "delay": "1-3", "packet": "23-911", "type": "rand" },
+          { "delay": "1-3", "packet": "23-911", "type": "rand" }
+        ]
+      },
+      "tag": "noise-out"
+    },
+    { "protocol": "dns", "settings": {}, "tag": "dns-out" },
+    { "protocol": "freedom", "settings": {}, "tag": "direct" },
+    { "protocol": "blackhole", "settings": {}, "tag": "block" }
+  ],
+  "remarks": "Все страны Европы🇪🇺",
+  "routing": {
+    "domainStrategy": "IPIfNonMatch",
+    "domainMatcher": "hybrid",
+    "rules": [
+      { "network": "tcp,udp", "outboundTag": "dns-out", "port": "53", "type": "field" },
+      {
+        "type": "field",
+        "ip": ["10.0.0.0/8","172.16.0.0/12","192.168.0.0/16","127.0.0.0/8","169.254.0.0/16","::1/128","fc00::/7","fe80::/10"],
+        "outboundTag": "direct"
+      },
+      { "type": "field", "protocol": ["quic"], "outboundTag": "block" },
+      { "type": "field", "protocol": ["bittorrent"], "outboundTag": "direct" },
+      {
+        "type": "field",
+        "domain": [
+          "domain:lan","domain:localdomain","domain:example","domain:invalid","domain:localhost","domain:test","domain:local","domain:home.arpa","domain:internal",
+          "domain:2.0.192.in-addr.arpa","domain:10.in-addr.arpa","domain:16.172.in-addr.arpa","domain:17.172.in-addr.arpa","domain:18.172.in-addr.arpa","domain:19.172.in-addr.arpa","domain:20.172.in-addr.arpa","domain:21.172.in-addr.arpa","domain:22.172.in-addr.arpa","domain:23.172.in-addr.arpa","domain:24.172.in-addr.arpa","domain:25.172.in-addr.arpa","domain:26.172.in-addr.arpa","domain:27.172.in-addr.arpa","domain:28.172.in-addr.arpa","domain:29.172.in-addr.arpa","domain:30.172.in-addr.arpa","domain:31.172.in-addr.arpa",
+          "domain:100.51.198.in-addr.arpa","domain:113.0.203.in-addr.arpa","domain:127.in-addr.arpa","domain:168.192.in-addr.arpa","domain:254.169.in-addr.arpa","domain:255.255.255.255.in-addr.arpa",
+          "domain:1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa","domain:8.b.d.0.1.0.0.2.ip6.arpa","domain:8.e.f.ip6.arpa","domain:9.e.f.ip6.arpa","domain:a.e.f.ip6.arpa","domain:b.e.f.ip6.arpa","domain:d.f.ip6.arpa",
+          "regexp:^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$",
+          "domain:ipify.org","domain:checkip.amazonaws.com","domain:ifconfig.me","domain:api.sypexgeo.net","domain:ipapi.is","domain:iplocate.io","domain:ip.sb","domain:2ip.ru","domain:showip.net",
+          "domain:gosuslugi.ru","domain:gov.ru","domain:government.ru","domain:mos.ru","domain:mosreg.ru","domain:spb.ru","domain:cbr.ru","domain:nalog.ru","domain:nalog.gov.ru","domain:mil.ru","domain:kremlin.ru","domain:izbirkom.ru","domain:cikrf.ru",
+          "domain:alfabank.ru","domain:alfabank.com","domain:sber.ru","domain:sberbank.ru","domain:sberbank.com","domain:vtb.ru","domain:vtb.com","domain:gazprombank.ru","domain:tinkoff.ru","domain:tbank.ru","domain:raiffeisen.ru","domain:psbank.ru","domain:mkb.ru","domain:open.ru","domain:rshb.ru","domain:pochta.ru","domain:russianpost.ru",
+          "domain:avito.ru","domain:auto.ru","domain:drom.ru","domain:2gis.ru","domain:2gis.com","domain:yandex.ru","domain:ya.ru","domain:mail.ru","domain:vk.com","domain:vk.ru","domain:ok.ru","domain:ozon.ru","domain:wildberries.ru","domain:market.yandex.ru",
+          "domain:hh.ru","domain:kinopoisk.ru","domain:ivi.ru","domain:rutube.ru","domain:dzen.ru","domain:gazeta.ru","domain:iz.ru","domain:kp.ru","domain:kommersant.ru","domain:rbc.ru","domain:lenta.ru","domain:ria.ru","domain:tass.ru",
+          "domain:dns-shop.ru","domain:mvideo.ru","domain:eldorado.ru","domain:citilink.ru","domain:5ka.ru","domain:dixy.ru","domain:fix-price.com","domain:dodopizza.ru","domain:kuper.ru","domain:samokat.ru",
+          "domain:rzd.ru","domain:aeroflot.ru","domain:s7.ru","domain:utair.ru","domain:domclick.ru","domain:cian.ru","domain:avito.st",
+          "domain:1c.ru","domain:1cfresh.com","domain:bitrix24.ru","domain:kontur.ru","domain:diadoc.ru","domain:sbis.ru",
+          "domain:kaspersky.ru","domain:kaspersky.com","domain:drweb.ru",
+          "domain:beeline.ru","domain:mts.ru","domain:megafon.ru","domain:tele2.ru","domain:rt.ru","domain:dom.ru",
+          "domain:mangalib.me","domain:animego.me","domain:appstorrent.ru","domain:lava.ru","domain:tilda.cc","domain:kinescope.io","domain:kinescopecdn.net"
+        ],
+        "outboundTag": "direct"
+      }
+    ]
+  }
+}
